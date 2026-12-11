@@ -1,181 +1,77 @@
-from pathlib import Path
-import zipfile, textwrap
-
-root = Path("/mnt/data/electric-bread")
-root.mkdir(exist_ok=True)
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffd800">
-  <meta name="description" content="Electric Bread ($EBREAD) — Freshly Baked. Fully Charged. The Most Shocking Loaf On The Blockchain.">
-  <title>Electric Bread ($EBREAD) — Freshly Baked. Fully Charged.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$EBREAD - Electric Bread</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #FFD800; font-family: Arial, sans-serif; color: #111; text-align: center; }
+  .top { background: #111; color: #FFD800; padding: 10px; font-weight: bold; font-size: 14px; }
+  .hero { padding: 40px 20px; }
+  .hero img { width: 280px; max-width: 90%; border-radius: 20px; border: 5px solid #111; }
+  h1 { font-size: 48px; margin: 20px 0 10px; }
+  h1 span { color: #fff; background: #111; padding: 0 12px; border-radius: 10px; }
+  .tagline { font-size: 20px; font-weight: bold; margin-bottom: 20px; }
+  .btn { display: inline-block; background: #111; color: #FFD800; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; margin: 5px; }
+  .btn-yellow { background: #fff; color: #111; }
+  .section { background: #FFF8E1; margin: 20px; padding: 25px; border-radius: 20px; border: 3px solid #111; text-align: left; }
+  .section h2 { text-align: center; margin-bottom: 15px; font-size: 28px; }
+  .card { background: #fff; padding: 15px; border-radius: 15px; margin: 10px 0; border: 2px solid #FFD800; }
+  .footer { background: #111; color: #fff; padding: 25px 15px; margin-top: 20px; }
+  .footer a { color: #FFD800; text-decoration: none; font-weight: bold; }
+  .contract { background: #111; color: #FFD800; padding: 12px; border-radius: 10px; word-break: break-all; font-size: 13px; margin-top: 10px; }
+</style>
 </head>
 <body>
-  <div class="announcement"><span class="pulse"></span> $EBREAD IS LIVE ON PUMP.FUN <span class="announce-star">✳</span> THE BREAD REVOLUTION IS RISING</div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Electric Bread home"><span class="brand-mark">⚡</span><span>ELECTRIC<br><b>BREAD</b></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="#about">The Bread</a><a href="#how-to-buy">How to Buy</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a>
-      <a class="nav-cta" data-link="telegram" href="#">Join the Bakers ↗</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> THE NEXT BIG THING IS TOASTING</div>
-        <h1>ELECTRIC<br><span>BREAD</span><sup>®</sup></h1>
-        <p class="hero-sub">Freshly Baked. <em>Fully Charged.</em></p>
-        <p class="hero-description">The most shocking loaf on the blockchain. One community, one mission, and a whole lot of volts.</p>
-        <div class="hero-actions">
-          <a class="button button-blue" data-link="pumpfun" href="#">BUY $EBREAD <span>↗</span></a>
-          <a class="button button-outline" data-link="telegram" href="#">JOIN TELEGRAM <span>↗</span></a>
-        </div>
-        <div class="hero-proof"><span class="proof-icon">◎</span> BUILT ON SOLANA <i></i> <span class="proof-icon">✳</span> LAUNCHING ON PUMP.FUN</div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of a smiling electric bread character">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="spark spark-a">✦</div><div class="spark spark-b">ϟ</div><div class="spark spark-c">✳</div>
-        <div class="lightning bolt-left">ϟ</div><div class="lightning bolt-right">ϟ</div>
-        <div class="bread-character">
-          <div class="bread-crust"></div><div class="bread-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="cheek cheek-left"></span><span class="cheek cheek-right"></span><span class="smile"></span></div>
-          <div class="bread-shine"></div><div class="bread-arm arm-left"></div><div class="bread-arm arm-right"></div>
-          <div class="bread-feet"><i></i><i></i></div>
-          <div class="character-badge">100%<br>VOLTAGE</div>
-        </div>
-        <div class="art-caption">FRESH OUT THE<br><b>BLOCKCHAIN OVEN.</b></div>
-      </div>
-      <div class="hero-bottom"><span>SCROLL TO GET TOASTED</span><span class="scroll-line"></span><span>01 / 06</span></div>
-    </section>
+<div class="top">⚡ $EBREAD - LAUNCHING SOON ON PUMP.FUN ⚡</div>
 
-    <div class="ticker" aria-label="Electric Bread ticker"><div class="ticker-track">
-      <span>⚡ $EBREAD IS LIVE ON PUMP.FUN</span><b>✳</b><span>FRESHLY BAKED. FULLY CHARGED.</span><b>✳</b><span>THE MOST SHOCKING LOAF ON SOLANA</span><b>✳</b><span>⚡ $EBREAD IS LIVE ON PUMP.FUN</span><b>✳</b><span>FRESHLY BAKED. FULLY CHARGED.</span><b>✳</b>
-    </div></div>
+<div class="hero">
+  <img src="ebread.jpeg" alt="Electric Bread">
+  <h1><span>$EBREAD</span> ELECTRIC BREAD</h1>
+  <p class="tagline">Freshly Baked. Fully Charged. 🍞⚡</p>
+  <p>The most electric memecoin on Solana. Baked fresh on Pump.fun, powered by the community.</p>
+  <br>
+  <a class="btn" href="#">LAUNCHING SOON - JOIN WAITLIST</a>
+  <a class="btn btn-yellow" href="#">JOIN TELEGRAM</a>
+</div>
 
-    <section class="about section-wrap section-pad" id="about">
-      <div class="section-kicker">01 — MEET YOUR NEW OBSESSION</div>
-      <div class="about-grid">
-        <div><h2>WHAT IS<br><span>$EBREAD?</span></h2></div>
-        <div class="about-copy"><p class="lead">Not just another slice. <strong>A whole new loaf.</strong></p><p>Electric Bread is a community-powered meme token on Solana, baked for the culture and powered by the people. No presale. Fair launch. Zero tax. Just good energy, great memes, and a community that rises together.</p><p class="tiny-note">No promises. No shortcuts. Just bread.</p></div>
-      </div>
-      <div class="feature-cards">
-        <article class="feature-card"><div class="feature-icon">♥</div><div class="card-number">01 / PEOPLE</div><h3>COMMUNITY<br>FIRST</h3><p>The bakers make the bread. This loaf belongs to its community.</p><span class="card-arrow">↗</span></article>
-        <article class="feature-card feature-blue"><div class="feature-icon">⚡</div><div class="card-number">02 / FAIR PLAY</div><h3>FAIR<br>LAUNCH</h3><p>No presale. No team allocation. Everyone gets a fair shot at the oven.</p><span class="card-arrow">↗</span></article>
-        <article class="feature-card feature-dark"><div class="feature-icon">◎</div><div class="card-number">03 / NATIVE</div><h3>100% BAKED<br>ON SOLANA</h3><p>Fast, low-cost transactions on the chain built for the people.</p><span class="card-arrow">↗</span></article>
-      </div>
-    </section>
+<div class="section">
+  <h2>🍞 HOW TO BUY - AFTER LAUNCH</h2>
+  <div class="card"><b>1. Get SOL</b><br>Buy SOL from Binance or any exchange and send to your Phantom wallet.</div>
+  <div class="card"><b>2. Go to Pump.fun</b><br>Search $EBREAD on Pump.fun after launch</div>
+  <div class="card"><b>3. Swap SOL for $EBREAD</b><br>Choose amount, swap, you are now a Baker!</div>
+  <div class="contract">Contract: COMING SOON AFTER LAUNCH</div>
+</div>
 
-    <section class="buy-section section-pad" id="how-to-buy">
-      <div class="section-wrap">
-        <div class="section-kicker light-kicker">02 — YOUR FIRST SLICE STARTS HERE</div>
-        <div class="buy-heading"><h2>HOW TO BUY<br><span>$EBREAD</span> ON<br>PUMP.FUN IN <em>60 SECONDS.</em></h2><div class="buy-stamp">4 STEPS<br>1 MISSION<br><b>GET BAKED.</b></div></div>
-        <div class="steps">
-          <article class="step"><div class="step-top"><span>01</span><span class="step-icon">👻</span></div><h3>GET A WALLET</h3><p>Download <a href="https://phantom.app/" target="_blank" rel="noopener">Phantom Wallet</a>, create a wallet, and write your 12 secret recovery words on paper. <strong>Never share them with anyone.</strong></p></article>
-          <article class="step"><div class="step-top"><span>02</span><span class="step-icon">◎</span></div><h3>LOAD UP ON SOL</h3><p>Buy SOL on an exchange such as Binance or Bybit, then send it to your Phantom wallet's Solana address.</p></article>
-          <article class="step"><div class="step-top"><span>03</span><span class="step-icon">🔥</span></div><h3>FIND THE BREAD</h3><p>Visit <a href="https://pump.fun/" target="_blank" rel="noopener">Pump.fun</a>, search for $EBREAD, or paste the contract address below. Always double-check it.</p></article>
-          <article class="step"><div class="step-top"><span>04</span><span class="step-icon">🍞</span></div><h3>MAKE THE SWAP</h3><p>Connect Phantom, choose how much SOL to swap, tap Buy, and confirm. That's it — <strong>you're a Baker!</strong></p></article>
-        </div>
-        <div class="buy-bottom">
-          <div class="contract-box"><div><span class="contract-label">OFFICIAL CONTRACT ADDRESS</span><span class="contract-value" id="contract-address">[PUT YOUR CONTRACT ADDRESS HERE]</span></div><button class="copy-button" id="copy-contract">COPY <span>▣</span></button></div>
-          <a class="button button-yellow buy-now" data-link="pumpfun" href="#">BUY $EBREAD ON PUMP.FUN NOW <span>↗</span></a>
-        </div>
-        <div class="warning"><span class="warning-icon">!</span><div><strong>STAY SHARP, BAKER.</strong><p>Always verify the contract address before buying. No other link is real. We will never DM you first. Never share your wallet's recovery phrase.</p></div></div>
-      </div>
-    </section>
+<div class="section">
+  <h2>📊 TOKENOMICS</h2>
+  <div class="card"><b>Total Supply:</b> 1,000,000,000 $EBREAD</div>
+  <div class="card"><b>LP:</b> Will be Burned on Raydium 🔥</div>
+  <div class="card"><b>Tax:</b> 0% - Buy and Sell Free</div>
+  <div class="card"><b>Ownership:</b> Will be Renounced</div>
+</div>
 
-    <section class="tokenomics section-wrap section-pad" id="tokenomics">
-      <div class="section-kicker">03 — THE RECIPE</div>
-      <div class="token-head"><h2>THE<br><span>NUMBERS.</span></h2><p>Simple ingredients. No funny business.<br>Here's what's in the loaf.</p></div>
-      <div class="token-panel">
-        <div class="supply-block"><span class="metric-label">TOTAL SUPPLY</span><div class="supply-number">1<span>B</span></div><div class="supply-caption">1,000,000,000 $EBREAD</div><div class="supply-bar"><i></i></div><div class="supply-foot"><span>ONE BILLION SLICES</span><span>100%</span></div></div>
-        <div class="token-stats">
-          <div class="stat"><span class="stat-icon">↗</span><div><span class="metric-label">BUY TAX</span><strong>0<span>%</span></strong></div></div>
-          <div class="stat"><span class="stat-icon">↘</span><div><span class="metric-label">SELL TAX</span><strong>0<span>%</span></strong></div></div>
-          <div class="stat"><span class="stat-icon">🔥</span><div><span class="metric-label">LIQUIDITY</span><strong class="stat-word">BURNED</strong></div></div>
-          <div class="stat"><span class="stat-icon">✳</span><div><span class="metric-label">LAUNCH</span><strong class="stat-word">FAIR</strong></div></div>
-        </div>
-      </div>
-      <p class="token-note">Fair launch on Pump.fun · No presale · No team allocation</p>
-    </section>
+<div class="section">
+  <h2>👨‍🍳 JOIN THE BAKERS</h2>
+  <p style="text-align:center;">No silent members. Only real bakers. Daily raids, memes, and rewards for active members.</p>
+  <br>
+  <div style="text-align:center;">
+    <a class="btn" href="#">TELEGRAM</a>
+    <a class="btn" href="#">X / TWITTER</a>
+    <a class="btn" href="#">TIKTOK</a>
+  </div>
+</div>
 
-    <section class="roadmap-section section-pad" id="roadmap"><div class="section-wrap">
-      <div class="section-kicker light-kicker">04 — THE RISE OF THE LOAF</div><div class="roadmap-heading"><h2>FROM DOUGH<br>TO <span>LEGEND.</span></h2><p>Every great loaf has a recipe.<br>Here's ours.</p></div>
-      <div class="roadmap">
-        <article class="phase"><div class="phase-top"><span>PHASE 01</span><span class="phase-symbol">◌</span></div><div class="phase-line"></div><h3>PREHEAT</h3><ul><li>Website goes live</li><li>Brand identity baked</li><li>Community oven fired up</li></ul><span class="phase-tag">THE FOUNDATION</span></article>
-        <article class="phase phase-active"><div class="phase-top"><span>PHASE 02</span><span class="phase-symbol">⚡</span></div><div class="phase-line"></div><h3>RISE</h3><ul><li>Pump.fun launch</li><li>Trending momentum</li><li>1,000 holders</li></ul><span class="phase-tag">THE MOMENTUM</span></article>
-        <article class="phase"><div class="phase-top"><span>PHASE 03</span><span class="phase-symbol">✳</span></div><div class="phase-line"></div><h3>TOASTED</h3><ul><li>CoinGecko & CoinMarketCap</li><li>CEX listing ambitions</li><li>Community airdrop</li></ul><span class="phase-tag">THE NEXT LEVEL</span></article>
-      </div>
-      <p class="roadmap-disclaimer">Roadmap items are goals, not guarantees. Timelines and outcomes may change.</p>
-    </div></section>
+<div class="footer">
+  <h2 style="color:#FFD800;">$EBREAD</h2>
+  <p>Freshly Baked. Fully Charged.</p>
+  <br>
+  <a href="#">Telegram</a> | <a href="#">X</a> | <a href="#">Pump.fun</a>
+  <br><br>
+  <p style="font-size:12px; opacity:0.7;">© 2026 Electric Bread. Not financial advice. Crypto is risky.</p>
+</div>
 
-    <section class="community section-wrap section-pad" id="community">
-      <div class="community-art"><div class="mini-bread">🍞<span>⚡</span></div><div class="community-orbit"></div></div>
-      <div class="community-copy"><div class="section-kicker">05 — THE BAKERS CLUB</div><h2>GOOD BREAD.<br><span>GREAT PEOPLE.</span></h2><p>Memes are better together. Pull up, bring the energy, and help this loaf rise.</p><div class="community-count">JOIN <b>1,000+</b> BAKERS <span>✳</span></div>
-        <div class="social-buttons"><a class="social-button" data-link="x" href="#">𝕏 <span>X / TWITTER ↗</span></a><a class="social-button" data-link="telegram" href="#">➤ <span>TELEGRAM ↗</span></a><a class="social-button" data-link="tiktok" href="#">♪ <span>TIKTOK ↗</span></a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="section-wrap"><div class="footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark">⚡</span><span>ELECTRIC<br><b>BREAD</b></span></a><div class="footer-tagline">FRESHLY BAKED.<br><span>FULLY CHARGED.</span></div><a class="back-top" href="#home">BACK TO TOP ↑</a></div><div class="footer-bottom"><div><span class="footer-label">CONTRACT ADDRESS</span><p id="footer-contract">[PUT YOUR CONTRACT ADDRESS HERE]</p></div><p class="disclaimer">$EBREAD is a meme token with no intrinsic value or expectation of financial return. This is not financial advice. Crypto assets are volatile and you may lose your entire investment. Do your own research.</p></div><div class="copyright">© <span id="year"></span> ELECTRIC BREAD. BAKED ON SOLANA. <span>MADE WITH ⚡ AND A LITTLE YEAST.</span></div></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
-'''
-
-css = r'''@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
-:root{--yellow:#FFD800;--blue:#1A2BFF;--ink:#101010;--paper:#fffdf5;--muted:#777;--display:'Archivo Black',Impact,sans-serif;--body:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);overflow-x:hidden}a{color:inherit}.announcement{height:34px;background:var(--ink);color:var(--yellow);display:flex;align-items:center;justify-content:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:1.5px}.pulse,.eyebrow-dot{width:7px;height:7px;background:#68ff8b;border-radius:50%;box-shadow:0 0 0 4px #68ff8b24}.announce-star{color:white}.site-header{height:84px;padding:0 max(5.5vw,24px);display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:20;border-bottom:1px solid #11111112}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:13px/1 var(--display);letter-spacing:-.5px}.brand b{color:var(--blue)}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--yellow);font-size:24px}.nav-links{display:flex;align-items:center;gap:32px}.nav-links>a{font-size:12px;font-weight:800;text-decoration:none}.nav-links>a:hover{color:var(--blue)}.nav-links .nav-cta{background:var(--blue);color:white;padding:14px 18px;border-radius:5px}.menu-toggle{display:none;background:none;border:0;font-size:25px}.section-wrap{width:min(1160px,89%);margin:auto}.hero{min-height:650px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;position:relative;padding-top:45px;padding-bottom:80px}.eyebrow,.section-kicker{font-size:10px;font-weight:900;letter-spacing:2px}.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}.hero h1{font:clamp(64px,8vw,112px)/.87 var(--display);letter-spacing:-7px;margin:0 0 20px}.hero h1 span{color:var(--blue)}.hero h1 sup{font:14px var(--body);letter-spacing:0;vertical-align:top;margin-left:7px}.hero-sub{font:800 clamp(19px,2.3vw,27px)/1.2 var(--body);margin:0 0 15px}.hero-sub em{font-style:normal;color:var(--blue)}.hero-description{max-width:410px;color:#626262;line-height:1.7;font-size:14px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.button{min-height:54px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:22px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.6px;border-radius:4px;transition:transform .2s,box-shadow .2s}.button:hover{transform:translateY(-4px);box-shadow:0 8px 0 #10101020}.button-blue{background:var(--blue);color:white}.button-outline{border:1.5px solid var(--ink)}.hero-proof{display:flex;align-items:center;gap:10px;margin-top:34px;font-size:9px;font-weight:900;letter-spacing:1px}.hero-proof i{height:14px;border-left:1px solid #bbb;margin:0 4px}.proof-icon{font-size:15px;color:var(--blue)}.hero-art{height:500px;position:relative;display:grid;place-items:center;isolation:isolate}.hero-art:before{content:"";position:absolute;width:370px;height:370px;border-radius:50%;background:var(--yellow);z-index:-2;box-shadow:0 0 0 18px #ffd80026,0 0 0 38px #ffd80013}.art-orbit{position:absolute;border:1px solid #1a2bff42;border-radius:50%;transform:rotate(-22deg)}.orbit-one{width:490px;height:190px}.orbit-two{width:430px;height:280px;transform:rotate(42deg)}.bread-character{position:relative;width:260px;height:310px;border-radius:48% 48% 42% 42% / 39% 39% 30% 30%;background:linear-gradient(135deg,#ffc45a 0%,#f7a52e 58%,#d87516 100%);border:8px solid #9d4e13;box-shadow:inset -13px -9px 0 #c76a1c,inset 10px 9px 0 #ffe29a,0 25px 0 #a85c1b,0 38px 45px #8b4a2638;transform:rotate(-5deg);animation:bob 3s ease-in-out infinite}.bread-crust{position:absolute;inset:13px 14px auto;height:40px;border-radius:50%;border-top:7px solid #ffe6a4;opacity:.8}.bread-face{position:absolute;top:112px;left:0;right:0;height:80px}.eye{position:absolute;top:0;width:14px;height:22px;background:#17120e;border-radius:50%}.eye-left{left:76px}.eye-right{right:76px}.cheek{position:absolute;top:33px;width:25px;height:12px;border-radius:50%;background:#f17b62;opacity:.8}.cheek-left{left:39px}.cheek-right{right:39px}.smile{position:absolute;top:25px;left:50%;width:37px;height:21px;border-bottom:5px solid #17120e;border-radius:0 0 50% 50%;transform:translateX(-50%)}.bread-shine{position:absolute;width:42px;height:110px;left:32px;top:65px;border-left:8px solid #ffe8ad;border-radius:50%;transform:rotate(12deg);opacity:.7}.bread-arm{position:absolute;width:65px;height:18px;background:#e99a37;border:5px solid #9d4e13;border-radius:20px;top:190px}.arm-left{left:-53px;transform:rotate(30deg)}.arm-right{right:-52px;transform:rotate(-38deg)}.bread-feet{position:absolute;bottom:-29px;left:58px;right:58px;display:flex;justify-content:space-between}.bread-feet i{width:27px;height:31px;background:#9d4e13;border-radius:0 0 14px 14px}.character-badge{position:absolute;right:-44px;bottom:20px;background:var(--blue);color:white;width:72px;height:72px;border-radius:50%;display:grid;place-content:center;text-align:center;font:10px/1.2 var(--display);transform:rotate(12deg);border:4px solid white}.spark,.lightning{position:absolute;color:var(--blue);font-weight:900;animation:flash 2s ease-in-out infinite}.spark-a{top:54px;right:65px;font-size:44px}.spark-b{top:90px;left:48px;font-size:54px}.spark-c{bottom:75px;right:54px;font-size:36px}.lightning{font-size:74px;color:var(--blue)}.bolt-left{left:18px;bottom:145px;transform:rotate(-15deg)}.bolt-right{right:15px;top:150px;transform:rotate(18deg)}.art-caption{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:9px;line-height:1.4;letter-spacing:1.6px;text-align:center;font-weight:700}.art-caption b{font-size:12px}.hero-bottom{position:absolute;bottom:20px;left:0;right:0;display:flex;align-items:center;gap:15px;font-size:8px;font-weight:900;letter-spacing:1.5px}.scroll-line{height:1px;background:#aaa;flex:1}.ticker{height:52px;background:var(--blue);color:white;overflow:hidden;display:flex;align-items:center;transform:rotate(-1deg) scale(1.02);margin:8px 0 35px}.ticker-track{display:flex;align-items:center;gap:35px;white-space:nowrap;min-width:max-content;animation:marquee 27s linear infinite;font:13px var(--display);letter-spacing:.8px}.ticker-track b{color:var(--yellow);font-size:20px}.section-pad{padding-top:100px;padding-bottom:105px}.section-kicker{color:var(--blue);margin-bottom:30px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}.about h2,.token-head h2,.roadmap-heading h2,.community h2{font:clamp(48px,6vw,78px)/.95 var(--display);letter-spacing:-4px;margin:0}.about h2 span,.token-head h2 span{color:var(--blue)}.about-copy{max-width:490px;padding-top:3px}.about-copy p{color:#686868;line-height:1.8;font-size:14px}.about-copy .lead{font-size:21px;color:var(--ink);font-weight:600;margin-top:0}.about-copy .lead strong{color:var(--blue)}.tiny-note{font-size:10px!important;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;color:var(--ink)!important;margin-top:24px}.feature-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:60px}.feature-card{min-height:255px;padding:26px;background:var(--yellow);position:relative;overflow:hidden}.feature-blue{background:var(--blue);color:white}.feature-dark{background:var(--ink);color:white}.feature-icon{font-size:28px;margin-bottom:28px}.card-number{font-size:9px;letter-spacing:1.5px;font-weight:900;opacity:.65}.feature-card h3{font:25px/1.05 var(--display);letter-spacing:-.8px;margin:14px 0}.feature-card p{max-width:230px;font-size:12px;line-height:1.6;opacity:.75}.card-arrow{position:absolute;right:25px;bottom:22px;font-size:24px}.buy-section{background:var(--blue);color:white;position:relative;overflow:hidden}.buy-section:after{content:"⚡";position:absolute;right:-20px;top:10px;font-size:300px;color:#ffffff08;pointer-events:none}.light-kicker{color:var(--yellow)}.buy-heading{display:flex;align-items:end;justify-content:space-between;gap:30px}.buy-heading h2{font:clamp(40px,5.8vw,72px)/.98 var(--display);letter-spacing:-3px;margin:0}.buy-heading h2 span{color:var(--yellow)}.buy-heading h2 em{font-style:normal;color:var(--yellow)}.buy-stamp{width:112px;height:112px;flex:none;border:1px solid #ffffff70;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:9px;line-height:1.5;letter-spacing:1px;transform:rotate(9deg)}.buy-stamp b{color:var(--yellow);font-size:11px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:55px}.step{padding:22px 19px 25px;border:1px solid #ffffff50;min-height:230px;background:#ffffff08}.step-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff40;padding-bottom:17px}.step-top>span:first-child{font:26px var(--display);color:var(--yellow)}.step-icon{font-size:22px}.step h3{font:17px var(--display);margin:22px 0 12px}.step p{font-size:12px;line-height:1.7;color:#e3e4ff;margin:0}.step p a{color:var(--yellow);font-weight:800}.step p strong{color:white}.buy-bottom{display:flex;align-items:stretch;gap:14px;margin-top:25px}.contract-box{background:white;color:var(--ink);padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex:1;min-width:0;border-radius:4px}.contract-box>div{min-width:0}.contract-label,.metric-label,.footer-label{display:block;font-size:8px;font-weight:900;letter-spacing:1.5px;color:#777;margin-bottom:8px}.contract-value{display:block;font-size:11px;font-weight:800;overflow-wrap:anywhere}.copy-button{border:0;background:var(--yellow);padding:12px 14px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;border-radius:3px;flex:none}.buy-now{background:var(--yellow);color:var(--ink);min-width:275px}.warning{margin-top:17px;background:#101010;color:white;padding:16px 20px;display:flex;align-items:center;gap:16px;border-left:4px solid var(--yellow)}.warning-icon{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--yellow);color:var(--yellow);border-radius:50%;font-weight:900;flex:none}.warning strong{font-size:10px;letter-spacing:1.4px;color:var(--yellow)}.warning p{margin:4px 0 0;font-size:11px;line-height:1.6;color:#ccc}.token-head{display:flex;align-items:end;justify-content:space-between}.token-head p{font-size:13px;line-height:1.7;color:#777;margin:0 10% 5px 0}.token-panel{margin-top:50px;background:var(--yellow);padding:45px;display:grid;grid-template-columns:1fr 1fr;gap:55px;position:relative}.supply-number{font:clamp(90px,12vw,155px)/.95 var(--display);letter-spacing:-10px}.supply-number span{font-size:.45em;color:var(--blue);vertical-align:top;letter-spacing:-3px}.supply-caption{font-size:12px;font-weight:900;letter-spacing:1px;margin-top:8px}.supply-bar{height:12px;background:#1111111a;margin-top:36px;border:1px solid #111}.supply-bar i{display:block;width:100%;height:100%;background:var(--blue)}.supply-foot{display:flex;justify-content:space-between;font-size:8px;font-weight:900;letter-spacing:1.3px;margin-top:10px}.token-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#fffdf5;padding:22px;display:flex;align-items:center;gap:15px;min-height:112px}.stat-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;font-size:18px}.stat strong{display:block;font:34px var(--display);letter-spacing:-1px}.stat strong span{color:var(--blue)}.stat .stat-word{font-size:20px}.token-note{font-size:10px;font-weight:900;letter-spacing:1.5px;text-align:center;margin-top:22px}.roadmap-section{background:var(--ink);color:white;position:relative;overflow:hidden}.roadmap-heading{display:flex;align-items:end;justify-content:space-between}.roadmap-heading h2{font-size:clamp(48px,6vw,78px)}.roadmap-heading h2 span{color:var(--yellow)}.roadmap-heading p{font-size:13px;line-height:1.7;color:#aaa;margin:0 10% 4px 0}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:65px}.phase{padding:24px 24px 27px;border:1px solid #ffffff35;position:relative;min-height:270px}.phase-active{background:var(--yellow);color:var(--ink);border-color:var(--yellow);transform:translateY(-12px)}.phase-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.5px;font-weight:900}.phase-symbol{font-size:25px}.phase-line{height:2px;background:#ffffff55;margin:17px 0 25px}.phase-active .phase-line{background:#1113}.phase h3{font:31px var(--display);margin:0 0 17px;color:var(--yellow)}.phase-active h3{color:var(--blue)}.phase ul{padding-left:17px;margin:0;color:#bbb;font-size:12px;line-height:2}.phase-active ul{color:#393939}.phase-tag{position:absolute;bottom:23px;left:24px;font-size:8px;font-weight:900;letter-spacing:1.5px;color:#777}.phase-active .phase-tag{color:var(--blue)}.roadmap-disclaimer{font-size:10px;color:#777;margin-top:28px}.community{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}.community-art{height:340px;background:var(--yellow);position:relative;display:grid;place-items:center;overflow:hidden}.community-orbit{position:absolute;width:280px;height:280px;border:1px solid var(--blue);border-radius:50%;box-shadow:0 0 0 30px #1a2bff12,0 0 0 60px #1a2bff0b}.mini-bread{font-size:130px;z-index:1;filter:drop-shadow(10px 12px 0 #9d4e13);transform:rotate(-9deg);animation:bob 3s ease-in-out infinite}.mini-bread span{font-size:45px;position:absolute;top:10px;right:-16px;color:var(--blue)}.community h2{font-size:clamp(42px,5vw,62px)}.community h2 span{color:var(--blue)}.community-copy>p{font-size:13px;line-height:1.7;color:#777;max-width:420px}.community-count{font-size:12px;font-weight:900;letter-spacing:1.5px;margin:25px 0}.community-count b{font:24px var(--display);color:var(--blue)}.community-count span{color:var(--blue);font-size:20px;margin-left:5px}.social-buttons{display:flex;gap:9px;flex-wrap:wrap}.social-button{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid #111;text-decoration:none;font-size:20px;font-weight:900;transition:.2s}.social-button span{font-size:9px;letter-spacing:1px}.social-button:hover{background:var(--blue);color:white;border-color:var(--blue)}.footer{background:var(--yellow);padding:45px 0 20px}.footer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:35px;border-bottom:1px solid #1114}.footer-brand .brand-mark{background:var(--blue);color:white}.footer-brand b{color:var(--blue)}.footer-tagline{font:20px/1.15 var(--display);letter-spacing:-.5px}.footer-tagline span{color:var(--blue)}.back-top{font-size:9px;font-weight:900;letter-spacing:1.3px;text-decoration:none}.footer-bottom{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:27px 0}.footer-label{color:#5c5100}.footer-bottom p{font-size:10px;line-height:1.7;margin:0;overflow-wrap:anywhere}.disclaimer{max-width:470px;color:#4e470e}.copyright{border-top:1px solid #1114;padding-top:18px;font-size:8px;letter-spacing:1.2px;font-weight:900;display:flex;justify-content:space-between}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;border-radius:4px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes bob{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -13px;rotate:-2deg}}@keyframes flash{0%,100%{opacity:.55;scale:.9}50%{opacity:1;scale:1.12}}@keyframes marquee{to{transform:translateX(-50%)}}
-@media(max-width:850px){.nav-links{gap:16px}.nav-links>a{font-size:10px}.hero{min-height:590px}.hero-art{transform:scale(.85)}.steps{grid-template-columns:repeat(2,1fr)}.community{gap:35px}.community-art{height:290px}.token-panel{padding:30px;gap:25px}.stat{padding:15px}}
-@media(max-width:650px){.announcement{font-size:8px;letter-spacing:.8px}.site-header{height:70px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 6%;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid #ddd}.nav-links.open{display:flex}.nav-links>a{padding:14px 0;font-size:12px}.nav-links .nav-cta{padding:14px;text-align:center;margin-top:8px}.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:55px;padding-bottom:75px;min-height:auto}.hero h1{font-size:clamp(65px,17vw,94px);letter-spacing:-5px}.hero-description{max-width:100%}.hero-art{height:380px;width:100%;transform:scale(.85);margin:-5px 0 -20px}.hero-art:before{width:290px;height:290px}.bread-character{transform:scale(.85) rotate(-5deg)}.hero-bottom{bottom:20px}.section-pad{padding-top:70px;padding-bottom:75px}.about-grid{grid-template-columns:1fr;gap:25px}.about h2,.token-head h2,.roadmap-heading h2{font-size:55px}.feature-cards{grid-template-columns:1fr;margin-top:35px;gap:10px}.feature-card{min-height:210px}.buy-heading{align-items:start}.buy-heading h2{font-size:clamp(37px,10vw,58px)}.buy-stamp{width:78px;height:78px;font-size:7px}.buy-stamp b{font-size:8px}.steps{grid-template-columns:1fr;gap:9px;margin-top:35px}.step{min-height:auto;padding:19px}.step h3{margin:14px 0 8px}.buy-bottom{flex-direction:column}.buy-now{min-width:0;width:100%}.contract-box{padding:13px}.contract-value{font-size:10px}.token-head{align-items:start;flex-direction:column;gap:18px}.token-head p{margin:0}.token-panel{grid-template-columns:1fr;padding:24px;gap:30px;margin-top:30px}.supply-number{font-size:112px}.token-stats{gap:8px}.stat{min-height:100px;padding:12px;gap:9px}.stat-icon{width:30px;height:30px;font-size:15px}.stat strong{font-size:27px}.stat .stat-word{font-size:15px}.roadmap-heading{align-items:start;flex-direction:column;gap:18px}.roadmap{grid-template-columns:1fr;gap:12px;margin-top:40px}.phase{min-height:235px}.phase-active{transform:none}.community{grid-template-columns:1fr;gap:35px}.community-art{height:260px}.community h2{font-size:47px}.social-buttons{display:grid;grid-template-columns:1fr}.social-button{justify-content:flex-start}.footer-top{gap:20px;flex-wrap:wrap}.footer-tagline{font-size:16px}.back-top{margin-left:auto}.footer-bottom{grid-template-columns:1fr;gap:20px}.copyright{gap:15px;flex-direction:column}.ticker{margin-bottom:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-'''
-
-js = r'''/*
-  ELECTRIC BREAD — site configuration
-  Replace the placeholder values below before publishing.
-*/
-const SITE_CONFIG = {
-  contractAddress: "[PUT YOUR CONTRACT ADDRESS HERE]",
-  links: {
-    // Replace with the exact token page URL once your Pump.fun coin is live.
-    pumpfun: "https://pump.fun/",
-    telegram: "https://t.me/YOUR_TELEGRAM",
-    x: "https://x.com/YOUR_X_HANDLE",
-    tiktok: "https://www.tiktok.com/@YOUR_TIKTOK"
-  }
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-  const contract = SITE_CONFIG.contractAddress;
-  document.querySelectorAll("#contract-address, #footer-contract").forEach(el => {
-    el.textContent = contract;
-  });
-
-  document.querySelectorAll("[data-link]").forEach(link => {
-    const key = link.dataset.link;
-    if (SITE_CONFIG.links[key]) link.href = SITE_CONFIG.links[key];
-    if (key !== "pumpfun" && SITE_CONFIG.links[key]?.includes("YOUR_")) {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        showToast("Add your official " + key.toUpperCase() + " link in script.js first.");
-      });
-    }
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-  });
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  </script>
 </body>
 </html>
