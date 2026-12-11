@@ -1,0 +1,13 @@
+body {
+  background: #FFD800 !important;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.hero, #home {
+  background-image: url('ebread.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-color: #FFD800;
+  min-height: 500px;
+}
